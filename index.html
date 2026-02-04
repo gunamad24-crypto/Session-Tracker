@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session Tracker Pro</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #c9ffef;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 15px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-login {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-logout {
+            background-color: #dc3545;
+            color: white;
+            margin-top: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loginSection" class="card">
+        <h2>Login</h2>
+        <input type="text" id="usernameInput" placeholder="Enter your name">
+        <button class="btn-login" onclick="handleLogin()">Login</button>
+    </div>
+
+    <div id="dashboardSection" class="card hidden">
+        <h2>Welcome!</h2>
+        <p>Hello, <span id="sessionUser" style="color: #007bff; font-weight: bold;"></span></p>
+        <p>Your session is active.</p>
+        <button class="btn-logout" onclick="handleLogout()">Logout</button>
+    </div>
+
+    <script>
+        const loginSection = document.getElementById('loginSection');
+        const dashboardSection = document.getElementById('dashboardSection');
+        const usernameInput = document.getElementById('usernameInput');
+        const sessionUserDisplay = document.getElementById('sessionUser');
+        window.onload = () => {
+            const savedUser = sessionStorage.getItem('user_session');
+            if (savedUser) {
+                showDashboard(savedUser);
+            }
+        };
+
+        function handleLogin() {
+            const user = usernameInput.value.trim();
+            if (user) {
+                sessionStorage.setItem('user_session', user);
+                showDashboard(user);
+            } else {
+                alert("Please enter a name!");
+            }
+        }
+
+        function showDashboard(user) {
+            sessionUserDisplay.innerText = user;
+            loginSection.classList.add('hidden');
+            dashboardSection.classList.remove('hidden');
+        }
+
+        function handleLogout() {
+            sessionStorage.removeItem('user_session');
+            usernameInput.value = '';
+            loginSection.classList.remove('hidden');
+            dashboardSection.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
